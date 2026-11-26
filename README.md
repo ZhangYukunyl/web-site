@@ -1,6 +1,6 @@
-# YIWU FENGLONG TRADE FIRM — 滤布出口商多页企业站
+# TIANMEI Filtration — 天津天美滤材工厂英文独立站
 
-多页英文企业站（B2B、无收费功能）：首页 + 产品中心 + 行业应用 + 关于我们 + 质量与服务 + 资讯洞察 + 联系我们。
+天津天美环保科技有限公司（制造商）＋义乌丰龙贸易（出口窗口）的多页英文企业站（B2B、无收费功能）：首页 + 产品中心 + 行业应用 + 关于我们 + 质量与服务 + 资讯洞察 + 联系我们。
 纯静态、零依赖、零框架，部署在 Cloudflare Pages（免费）。
 
 ## 文件结构
@@ -10,7 +10,7 @@ web-site/
 ├── index.html          首页（Hero + 信任条 + 优势 + 精选产品 + 行业应用预览 + Insights 预览 + 关于摘要 + CTA）
 ├── products.html       产品中心（5 大分类、29 个产品，含行业典型值参数表）
 ├── applications.html   行业应用（7 大行业区块，每区块配场景/产品图）
-├── about.html          关于我们（公司定位 + 出口流程 5 步 + 选择理由 + 产线实拍）
+├── about.html          关于我们（工厂主体 + 资质 + 出口流程 5 步 + 选择理由 + 产线实拍）
 ├── quality.html        质量与服务（质控 3 步 + 检验内容 + 出口支持）
 ├── insights.html       资讯洞察列表页（4 篇买家指南）
 ├── insights-*.html     4 篇指南文章页
@@ -35,7 +35,7 @@ web-site/
 └── README.md
 ```
 
-> 产品名与品类为行业通用分类；参数表为行业典型值（页面已标注 "typical values"），不虚构认证编号或实测承诺。产品图为 AI 生成示意图（已去水印）；行业场景图与产线图来源：参考同行公开素材，通用无品牌（如需替换为实拍图，直接覆盖 img/ 同名文件即可）。
+> 产品名与品类为行业通用分类；参数表为行业典型值（页面已标注 "typical values"），不虚构认证编号或实测承诺。产品图为 AI 生成示意图（已去水印）；行业场景图与产线图来源：天美官网公开素材，通用无品牌（如需替换为实拍图，直接覆盖 img/ 同名文件即可）。
 
 ## 上线前必须做的一件事
 
@@ -96,3 +96,13 @@ Cloudflare Pages 默认域名：`filtercloth.pages.dev`（可保留作备用入�
 
 - 询盘表单自动发邮件到 Gmail：Cloudflare Pages Functions + Resend（免费 3,000 封/月）
 - WhatsApp 直达按钮已有（右下角浮动）；可再加 Google Analytics 统计
+
+## 2026-11-20 SEO 优化（重要：URL 体系已改）
+
+- **线上最终 URL 不带 `.html`**：Cloudflare Pages 的 Pretty URLs 会把 `/about.html` 308 到 `/about`。全站 canonical / og:url / sitemap / JSON-LD / 内链已统一写成无扩展名 URL；源文件仍保留 `.html` 文件名。
+- **新增 `_redirects`**：19 条 `.html → 无扩展名` 的 301，不再依赖 Cloudflare 的 Pretty URLs 开关。部署时务必一起上传。
+- **新增 `404.html`**（`noindex`）：当前任意不存在的路径仍返回 200 首页，需在 Cloudflare Pages 关闭 SPA fallback 才能生效。
+- **本地预览必须用服务，不要双击打开文件**：内链已改为绝对路径（如 `/about`），直接 `file://` 打开会跳错。用 `python C:\Users\Administrator\WorkBuddy\2026-10-21-14-53-45\_tools\serve_pretty.py 8900`，然后访问 `http://127.0.0.1:8900/`；该脚本会把无扩展名 URL 映射回 `.html` 文件。
+- **维护提醒**：以后新增页面，除了改导航/页脚/sitemap，还要在 `_redirects` 补一条 301，并把 canonical / og:url 写成无扩展名 URL。
+- 审计证据与完整改动说明：`C:\Users\Administrator\WorkBuddy\2026-10-21-14-53-45\filcloth-optimization\优化报告.md`。
+- 回滚：改动前完整备份在 `..\_backup_before_seo_20261120\`，或用 `git checkout -- .`。
