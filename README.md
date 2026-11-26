@@ -64,7 +64,9 @@ Cloudflare Pages 默认域名：`filtercloth.pages.dev`（可保留作备用入�
    - `INQUIRY_FROM`（可选）= 如 `inquiry@filcloth.com`（需先在 Resend 验证 filcloth.com 域名，加 2 条 DNS 记录即可；不填则用测试发件人，只能发给你自己的注册邮箱）
 3. 重新部署一次（Settings → Deployments → Retry 或随便推一个文件）
 
-测试：打开 filcloth.com/contact.html 提交一条 → 邮箱收到即为成功。
+注意：默认发件人 `onboarding@resend.dev` **只能发给 Resend 账号注册邮箱**。若要发到其他邮箱（如 `zhangyukunyl@gmail.com`），要么让 Resend 注册邮箱就是收件邮箱，要么在 Resend 验证 `filcloth.com` 域名后把 `INQUIRY_FROM` 设为 `inquiry@filcloth.com`。
+
+测试：打开 https://www.filcloth.com/contact 提交一条 → 邮箱收到即为成功；未配置 key 时应返回 503 并由前端降级到邮件/WhatsApp 兜底。完整操作卡见 `..\filcloth-optimization\遗留项激活清单.md`。
 
 ## 流量统计（已内置，填一个 token 即可）
 
@@ -77,7 +79,7 @@ Cloudflare Pages 默认域名：`filtercloth.pages.dev`（可保留作备用入�
 
 ## 修改站点内容
 
-- 联系方式 / 公司名：搜索 `zhangyukunyl@gmail.com`、`152259`、`YIWU FENGLONG` 全局定位
+- 联系方式 / 公司名：搜索 `zhangyukunyl@gmail.com`、`152259`、`TIANJIN TIANMEI` 全局定位
 - WhatsApp 号码：搜索 `wa.me/8615225911240`（浮动按钮 + 联系页），号码变更需同步修改
 - 导航栏：每个页面的 `<nav class="main">`，增删链接后同步修改所有页面
 - 产品增删：编辑 `products.html` 中对应 `.card`；参数表行也在此文件
@@ -101,7 +103,7 @@ Cloudflare Pages 默认域名：`filtercloth.pages.dev`（可保留作备用入�
 
 - **线上最终 URL 不带 `.html`**：Cloudflare Pages 的 Pretty URLs 会把 `/about.html` 308 到 `/about`。全站 canonical / og:url / sitemap / JSON-LD / 内链已统一写成无扩展名 URL；源文件仍保留 `.html` 文件名。
 - **新增 `_redirects`**：19 条 `.html → 无扩展名` 的 301，不再依赖 Cloudflare 的 Pretty URLs 开关。部署时务必一起上传。
-- **新增 `404.html`**（`noindex`）：当前任意不存在的路径仍返回 200 首页，需在 Cloudflare Pages 关闭 SPA fallback 才能生效。
+- **新增 `404.html`**（`noindex`）：2026-11-26 线上复核已生效——不存在的路径返回 HTTP 404 并显示天美版 404 页，无需再调整 Cloudflare SPA fallback。
 - **本地预览必须用服务，不要双击打开文件**：内链已改为绝对路径（如 `/about`），直接 `file://` 打开会跳错。用 `python C:\Users\Administrator\WorkBuddy\2026-10-21-14-53-45\_tools\serve_pretty.py 8900`，然后访问 `http://127.0.0.1:8900/`；该脚本会把无扩展名 URL 映射回 `.html` 文件。
 - **维护提醒**：以后新增页面，除了改导航/页脚/sitemap，还要在 `_redirects` 补一条 301，并把 canonical / og:url 写成无扩展名 URL。
 - 审计证据与完整改动说明：`C:\Users\Administrator\WorkBuddy\2026-10-21-14-53-45\filcloth-optimization\优化报告.md`。
