@@ -1,0 +1,11 @@
+# 2026-11-29: 仅对 Cloudflare Pages 默认域名加 noindex，避免与正式域名形成重复内容。
+# Cloudflare 只自动给「预览部署」加 noindex，生产别名 filtercloth.pages.dev 默认可被索引。
+# 正式域名 https://www.filcloth.com 不受影响：下面两条规则都限定了 host。
+# 警告：绝对不要写成 /*  —— 那会让全站（含正式域名）被 noindex，直接掉出搜索结果。
+# 文档：https://developers.cloudflare.com/pages/configuration/headers/
+
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

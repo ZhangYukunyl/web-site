@@ -108,3 +108,12 @@ Cloudflare Pages 默认域名：`filtercloth.pages.dev`（可保留作备用入�
 - **维护提醒**：以后新增页面，除了改导航/页脚/sitemap，还要在 `_redirects` 补一条 301，并把 canonical / og:url 写成无扩展名 URL。
 - 审计证据与完整改动说明：`C:\Users\Administrator\WorkBuddy\2026-10-21-14-53-45\filcloth-optimization\优化报告.md`。
 - 回滚：改动前完整备份在 `..\_backup_before_seo_20261120\`，或用 `git checkout -- .`。
+
+## 2026-11-29 SEO 微调（收录诊断后）
+
+- 线上复核：19 个 sitemap URL 全部 200、canonical 自指、robots 允许、404 正确返回 404、`*.html` 301 规范化；抓取无障碍。
+- 本次改动：404 页删除指向首页的 canonical；9 个 FAQ 页补 FAQPage JSON-LD；精简 14 个过长 title / 15 个过长 description；products 页 5 个分类标题 h3→h2；sitemap lastmod 更新；**新增 `_headers` 给 `*.pages.dev` 加 noindex**。
+- **`_headers` 说明**：Cloudflare 只自动给「预览部署」加 noindex，生产别名 `filtercloth.pages.dev` 默认可被索引（实测 200 且无 X-Robots-Tag），会与正式域名形成重复内容。该文件只对 `*.pages.dev` 生效，正式域名不受影响；**绝不要把规则改成 `/*`**，那会让全站被 noindex。上传部署后用 `curl -sSI https://filtercloth.pages.dev/` 确认出现 `x-robots-tag: noindex`。
+- 备份：`_backup_before_seo_20261129/`；更新包：`web-site-SEO更新包-20261129.zip`。
+- 校验：`python _tools/verify_site.py` 应为 0 错误；`python _tools/audit_local_seo.py` 复查长度。
+- **注意**：这些页面级微调不会直接带来收录，收录动作见 `SEO收录诊断与优化清单-filcloth.md`（GSC 提交 + Bing/IndexNow + 外链）。
